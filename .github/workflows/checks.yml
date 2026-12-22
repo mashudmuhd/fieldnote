@@ -24,3 +24,12 @@ jobs:
       - run: flutter analyze --no-pub
       - run: flutter test --no-pub --coverage
       - run: flutter build apk --debug --no-pub
+      - name: Save Android debug APK
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fieldnote-android-debug
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
